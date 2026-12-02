@@ -6,1155 +6,335 @@
 body {
     margin: 0;
     padding: 30px 15px;
+    background-color: #f3f8f3;
     font-family: Arial, "Malgun Gothic", sans-serif;
-    background-color: #f1f6f3;
-    color: #444;
+    color: #333;
 }
 
 .container {
-    width: 100%;
-    max-width: 750px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
-.main-header {
+header {
     text-align: center;
     margin-bottom: 30px;
 }
 
-.main-header h1 {
-    color: #587d68;
-    font-size: 30px;
-    margin-bottom: 10px;
+header h1 {
+    margin-bottom: 8px;
+    color: #2e8b57;
+    font-size: 32px;
 }
 
-.main-header p {
-    color: #888;
+header p {
+    color: #777;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* 로그인 화면 */
+.auth-section {
+    max-width: 450px;
+    margin: 50px auto;
+}
+
+.auth-card {
+    padding: 30px;
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.auth-card h2 {
+    text-align: center;
+}
+
+.auth-card .input-group {
+    margin-bottom: 18px;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
     font-size: 14px;
 }
 
-.card {
-    background-color: #fff;
-    padding: 28px;
-    margin-bottom: 25px;
-    border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(80, 110, 90, 0.08);
+.auth-switch button {
+    border: none;
+    background: none;
+    color: #2e8b57;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.card h2 {
-    margin-top: 0;
+.auth-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #dc2626;
+}
+
+/* 로그인 후 상단 */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #2e8b57;
+}
+
+/* 로그아웃 버튼 */
+.logout-button {
+    padding: 10px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    color: #555;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-button:hover {
+    background-color: #eee;
+}
+
+/* 입력 / 요약 / 목록 카드 */
+.input-section,
+.summary-section,
+.list-section {
+    background-color: white;
+    padding: 25px;
     margin-bottom: 20px;
-    color: #587d68;
-    font-size: 21px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 입력 영역 */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
 }
 
 .input-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 18px;
+    gap: 7px;
 }
 
 .input-group label {
-    margin-bottom: 8px;
     font-size: 14px;
     font-weight: bold;
-    color: #555;
 }
 
 .input-group input,
 .input-group select {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #dce7df;
-    border-radius: 10px;
-    background-color: #fbfdfb;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
     font-size: 14px;
-    outline: none;
 }
 
-.input-group input:focus,
-.input-group select:focus {
-    border-color: #91bca0;
-    box-shadow: 0 0 0 3px rgba(145, 188, 160, 0.15);
-}
-
+/* 추가 버튼 */
 .add-button {
     width: 100%;
-    padding: 15px;
-    margin-top: 8px;
+    margin-top: 20px;
+    padding: 13px;
     border: none;
-    border-radius: 10px;
-    background-color: #82bd91;
+    border-radius: 8px;
+    background-color: #2e8b57;
     color: white;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 .add-button:hover {
-    background-color: #69a97a;
+    background-color: #246b43;
+}
+
+/* 수입 / 지출 / 잔액 요약 */
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.summary-card {
+    padding: 18px 10px;
+    background-color: #f7faf7;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.summary-card p {
+    margin: 0 0 10px;
+    color: #777;
+    font-size: 14px;
+}
+
+.summary-card strong {
+    font-size: 18px;
+}
+
+#total-income {
+    color: #2563eb;
+}
+
+#total-expense {
+    color: #dc2626;
+}
+
+#total-balance {
+    color: #2e8b57;
+}
+
+.balance-card {
+    background-color: #edf7ef;
+}
+
+/* 잔액 경고 */
+.balance-warning {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background-color: #fff0f0;
+    color: #dc2626;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 내역 테이블 */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background-color: #f7faf7;
+}
+
+.income {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.expense {
+    color: #dc2626;
+    font-weight: bold;
 }
 
 .empty-message {
     padding: 30px 10px;
-    text-align: center;
-    color: #aaa;
-    font-size: 14px;
-}
-
-.section-description {
-    margin: -10px 0 20px;
-    color: #888;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* 달력 */
-.daily-cards {
-    display: block;
-    width: 100%;
-}
-
-.calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.calendar-header h3 {
-    margin: 0;
-    color: #587d68;
-    font-size: 20px;
-}
-
-.calendar-nav {
-    width: 38px;
-    height: 38px;
-    border: none;
-    border-radius: 10px;
-    background: #edf5ee;
-    color: #587d68;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.calendar-nav:hover {
-    background: #dcecdf;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
-    width: 100%;
-}
-
-.calendar-weekday {
-    padding: 12px 2px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 13px;
-    color: #587d68;
-}
-
-.calendar-weekday:first-child {
-    color: #e27676;
-}
-
-.calendar-weekday:last-child {
-    color: #4389cf;
-}
-
-.calendar-day {
-    min-width: 0;
-    min-height: 95px;
-    padding: 8px 5px;
-    border: 1px solid #e2ebe4;
-    border-radius: 10px;
-    background: #fbfdfb;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.calendar-day:hover {
-    border-color: #91bca0;
-    background: #f1f8f2;
-}
-
-.calendar-day.today {
-    border: 2px solid #82bd91;
-    background: #f0f8f1;
-}
-
-.calendar-day.selected {
-    border: 2px solid #587d68;
-    background: #eaf4ec;
-}
-
-.calendar-day.blank {
-    border: none;
-    background: transparent;
-    cursor: default;
-}
-
-.calendar-day.blank:hover {
-    background: transparent;
-}
-
-.calendar-day-number {
-    font-size: 14px;
-    font-weight: bold;
-    color: #555;
-}
-
-.calendar-amounts {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.calendar-income,
-.calendar-expense {
-    display: block;
-    font-size: 10px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.calendar-income {
-    color: #4389cf;
-}
-
-.calendar-expense {
-    color: #e27676;
-}
-
-/* 월별 누적 합계 */
-.daily-total-summary {
-    margin-top: 25px;
-    padding: 22px;
-    border: 1px solid #e2ebe4;
-    border-radius: 14px;
-    background: #fbfdfb;
-}
-
-.daily-total-title {
-    margin: 0 0 18px;
-    color: #587d68;
-    font-size: 18px;
-}
-
-.daily-total-items {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-/* 날짜 상세 내역 */
-.detail-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.detail-header h2 {
-    margin-bottom: 14px;
-}
-
-.close-button {
-    flex-shrink: 0;
-    padding: 8px 13px;
-    border: none;
-    border-radius: 8px;
-    background: #edf2ee;
-    color: #587d68;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.close-button:hover {
-    background: #dfe9e1;
-}
-
-.detail-summary {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.summary-box {
-    min-width: 0;
-    padding: 14px 10px;
-    border-radius: 10px;
-    background: #f5f8f5;
-    text-align: center;
-}
-
-.summary-box span {
-    display: block;
-    margin-bottom: 8px;
-    color: #888;
-    font-size: 12px;
-}
-
-.summary-box strong {
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.income {
-    color: #4389cf;
-}
-
-.expense {
-    color: #e27676;
-}
-
-.detail-transactions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.transaction-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 15px;
-    border: 1px solid #edf1ed;
-    border-radius: 12px;
-}
-
-.transaction-info {
-    min-width: 0;
-}
-
-.transaction-content {
-    margin-bottom: 6px;
-    font-size: 15px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.transaction-meta {
     color: #999;
-    font-size: 12px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+    text-align: center;
 }
 
-.transaction-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.transaction-amount {
-    font-size: 14px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
+/* 개별 삭제 버튼 */
 .delete-button {
     padding: 6px 10px;
     border: none;
-    border-radius: 7px;
-    background-color: #e98787;
-    color: white;
-    font-size: 12px;
+    border-radius: 6px;
+    background-color: #fee2e2;
+    color: #dc2626;
     cursor: pointer;
 }
 
 .delete-button:hover {
-    background-color: #d96d6d;
+    background-color: #fecaca;
 }
 
-/* 로그인 화면 */
-.login-card {
-    max-width: 450px;
-    margin: 0 auto 25px;
-}
-
-.login-card p {
-    color: #888;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.login-card input {
-    width: 100%;
-}
-
-/* 로그인 후 사용자 정보 */
-.user-info {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-#current-user {
-    color: #587d68;
-    font-weight: bold;
-}
-
-#logout-button {
-    padding: 8px 14px;
-    border: none;
-    border-radius: 8px;
-    background-color: #e98787;
-    color: white;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-#logout-button:hover {
-    background-color: #d96d6d;
-}
-
-/* 통계 및 예산 */
-.expense-statistics,
-.monthly-budget,
-.fixed-management,
-.monthly-detail-area {
-    margin-top: 24px;
-    padding: 25px;
-    background: #fff;
-    border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(80,110,90,.08);
-    color: #444;
-}
-
-.statistics-title,
-.budget-title {
-    margin: 0 0 15px;
-    color: #587d68;
-    font-size: 22px;
-}
-
-.statistics-description {
-    margin: -7px 0 20px;
-    color: #999;
-    font-size: 13px;
-}
-
-.statistics-cards {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 14px;
-}
-
-.statistics-card {
-    min-width: 0;
-    padding: 19px;
-    border-radius: 14px;
-    background: #f5f8f6;
-}
-
-.statistics-card.income-card {
-    background: #eef5fc;
-}
-
-.statistics-card.expense-card {
-    background: #fff1f0;
-}
-
-.statistics-card span {
-    display: block;
-    margin-bottom: 10px;
-    color: #777;
-    font-size: 13px;
-}
-
-.statistics-card strong {
-    display: block;
-    font-size: 21px;
-    overflow-wrap: anywhere;
-}
-
-.statistics-income {
-    color: #398bce;
-}
-
-.statistics-expense {
-    color: #df6268;
-}
-
-.statistics-count {
-    margin-top: 8px;
-    color: #999;
-    font-size: 12px;
-}
-
-.statistics-subtitle {
-    margin: 27px 0 14px;
-    color: #587d68;
-    font-size: 17px;
-}
-
-.statistics-comparison,
-.statistics-highlight {
-    margin-top: 17px;
-    padding: 17px;
-    border-radius: 13px;
-    background: #f5f8f6;
-}
-
-.statistics-comparison-title,
-.statistics-highlight-label {
-    margin-bottom: 10px;
-    color: #888;
-    font-size: 13px;
-}
-
-.statistics-comparison-main {
-    margin-bottom: 10px;
-    font-size: 19px;
-    font-weight: bold;
-}
-
-.statistics-decrease {
-    color: #25865a;
-}
-
-.statistics-increase {
-    color: #dc5555;
-}
-
-.statistics-same {
-    color: #587d68;
-}
-
-.statistics-comparison-detail {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    color: #888;
-    font-size: 12px;
-}
-
-.statistics-category {
-    margin-bottom: 17px;
-}
-
-.statistics-category-info {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-    font-size: 14px;
-}
-
-.statistics-category-name {
-    font-weight: 600;
-}
-
-.statistics-bar-background,
-.budget-progress-background {
-    width: 100%;
-    height: 12px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #edf0ed;
-}
-
-.statistics-bar,
-.budget-progress {
-    height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(90deg,#9bc8a8,#6fa984);
-    transition: width .3s ease;
-}
-
-.statistics-percentage {
-    margin-top: 6px;
-    text-align: right;
-    color: #888;
-    font-size: 12px;
-}
-
-.statistics-highlight {
-    border-left: 4px solid #82bd91;
-}
-
-.statistics-highlight-content {
-    margin-bottom: 8px;
-    font-size: 17px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-}
-
-.statistics-highlight-amount {
-    color: #df6268;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-.statistics-highlight-sub {
-    margin-top: 7px;
-    color: #888;
-    font-size: 12px;
-}
-
-.statistics-empty,
-.budget-empty {
-    padding: 23px 12px;
-    text-align: center;
-    color: #999;
-    font-size: 14px;
-    background: #f7f9f7;
-    border-radius: 12px;
-}
-
-.budget-input-area {
-    display: flex;
-    gap: 10px;
-    margin: 18px 0;
-}
-
-.budget-input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    font-size: 15px;
-}
-
-.budget-save-button,
-.budget-delete-button {
-    padding: 11px 16px;
-    border: none;
-    border-radius: 9px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.budget-save-button {
-    background: #719e80;
-    color: white;
-}
-
-.budget-delete-button {
-    background: #f1eeee;
-    color: #777;
-}
-
-.budget-info {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 12px;
-    margin: 18px 0;
-}
-
-.budget-info-card {
-    padding: 16px;
-    background: #f5f8f6;
-    border-radius: 12px;
-}
-
-.budget-info-card span {
-    display: block;
-    margin-bottom: 8px;
-    color: #888;
-    font-size: 13px;
-}
-
-.budget-info-card strong {
-    font-size: 18px;
-    overflow-wrap: anywhere;
-}
-
-.budget-progress {
-    width: 0%;
-}
-
-.budget-progress.over {
-    background: #df6268;
-}
-
-.budget-progress-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 12px 0 8px;
-    font-size: 13px;
-    color: #777;
-}
-
-.budget-warning {
-    margin-top: 13px;
-    padding: 13px;
-    background: #fff1f0;
-    color: #d65c62;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-.budget-success {
-    margin-top: 13px;
-    padding: 13px;
-    background: #eef7f0;
-    color: #39865b;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-/* 거래 수정 및 삭제 */
-.transaction-buttons {
-    display: flex;
-    gap: 6px;
-}
-
-.edit-button,
-.delete-button {
-    padding: 6px 10px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.edit-button {
-    background: #eaf3ed;
-    color: #587d68;
-}
-
-.delete-button {
-    background: #fff0f0;
-    color: #d65c62;
-}
-
-/* 수정 창 */
-.edit-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    background: rgba(0,0,0,.45);
-}
-
-.edit-modal-content {
-    width: 100%;
-    max-width: 430px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 25px;
-    background: white;
-    border-radius: 17px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.15);
-}
-
-.edit-modal-content h3 {
-    margin: 0 0 20px;
-    color: #587d68;
-}
-
-.edit-form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-bottom: 14px;
-}
-
-.edit-form-group label {
-    font-size: 13px;
+/* 내역 건수 */
+.transaction-count {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
     color: #666;
-    font-weight: bold;
-}
-
-.edit-form-group input,
-.edit-form-group select {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
     font-size: 14px;
-}
-
-.edit-modal-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.edit-modal-buttons button {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
     font-weight: bold;
+    text-align: center;
 }
 
-.edit-save-button {
-    background: #719e80;
+/* 전체 삭제 버튼 */
+.delete-all-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.delete-all-button {
+    padding: 10px 20px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    background-color: white;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-all-button:hover {
+    background-color: #dc2626;
     color: white;
 }
 
-.edit-cancel-button {
-    background: #eee;
-    color: #555;
-}
-
-/* 고정 내역 */
-.fixed-title {
-    margin: 0 0 8px;
-    color: #587d68;
-    font-size: 22px;
-}
-
-.fixed-description {
-    margin-bottom: 20px;
-    color: #999;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.fixed-form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 18px;
-    background: #f5f8f6;
-    border-radius: 13px;
-}
-
-.fixed-form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.fixed-form-group label {
-    color: #666;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.fixed-form-group input,
-.fixed-form-group select {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: white;
-    font-size: 14px;
-}
-
-.fixed-form-full,
-.fixed-submit-button,
-.fixed-cancel-button {
-    grid-column: 1 / -1;
-}
-
-.fixed-submit-button {
-    padding: 13px;
-    border: none;
-    border-radius: 9px;
-    background: #719e80;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.fixed-cancel-button {
-    padding: 11px;
-    border: none;
-    border-radius: 9px;
-    background: #eee;
-    color: #555;
-    cursor: pointer;
-}
-
-.fixed-list-title {
-    margin: 25px 0 13px;
-    color: #587d68;
-    font-size: 17px;
-}
-
-.fixed-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-    padding: 15px;
-    border-radius: 12px;
-    background: #f7f9f7;
-}
-
-.fixed-item-info {
-    min-width: 0;
-}
-
-.fixed-item-name {
-    margin-bottom: 6px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.fixed-item-meta {
-    color: #888;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.fixed-item-amount {
-    margin-top: 5px;
-    font-weight: bold;
-}
-
-.fixed-income {
-    color: #398bce;
-}
-
-.fixed-expense {
-    color: #df6268;
-}
-
-.fixed-item-buttons {
-    display: flex;
-    flex-shrink: 0;
-    gap: 5px;
-}
-
-.fixed-item-buttons button {
-    padding: 7px 10px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.fixed-edit-button {
-    background: #eaf3ed;
-    color: #587d68;
-}
-
-.fixed-delete-button {
-    background: #fff0f0;
-    color: #d65c62;
-}
-
-.fixed-empty {
-    padding: 18px;
-    border-radius: 10px;
-    background: #f7f9f7;
-    color: #999;
-    text-align: center;
-    font-size: 13px;
-}
-
-.fixed-badge {
-    display: inline-block;
-    margin-left: 5px;
-    padding: 3px 6px;
-    border-radius: 5px;
-    background: #eaf3ed;
-    color: #587d68;
-    font-size: 10px;
-}
-
-/* 월간 전체 상세 내역 */
-.monthly-detail-title {
-    margin: 0 0 8px;
-    color: #587d68;
-    font-size: 22px;
-}
-
-.monthly-detail-description {
-    margin-bottom: 20px;
-    color: #999;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.monthly-detail-count {
-    margin-bottom: 15px;
-    padding: 13px;
-    border-radius: 10px;
-    background: #f5f8f6;
-    color: #587d68;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.monthly-detail-date {
-    margin: 22px 0 10px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid #e5ece6;
-    color: #587d68;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.monthly-detail-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.monthly-detail-empty {
-    padding: 30px 10px;
-    text-align: center;
-    color: #999;
-    background: #f7f9f7;
-    border-radius: 12px;
-    font-size: 14px;
-}
-
+/* 모바일 화면 */
 @media (max-width: 600px) {
     body {
         padding: 20px 10px;
     }
 
-    .card {
-        padding: 20px 15px;
+    .auth-card {
+        padding: 22px;
     }
 
-    .main-header h1 {
-        font-size: 25px;
+    .app-header {
+        align-items: flex-start;
     }
 
-    .calendar-grid {
-        gap: 3px;
+    .input-section,
+    .summary-section,
+    .list-section {
+        padding: 18px;
     }
 
-    .calendar-day {
-        min-height: 75px;
-        padding: 6px 3px;
-        border-radius: 7px;
-        gap: 5px;
+    .input-grid {
+        grid-template-columns: 1fr;
     }
 
-    .calendar-day-number {
+    .summary-card strong {
+        font-size: 15px;
+    }
+
+    th,
+    td {
+        padding: 10px 7px;
         font-size: 12px;
-    }
-
-    .calendar-income,
-    .calendar-expense {
-        font-size: 8px;
-    }
-
-    .calendar-header h3 {
-        font-size: 18px;
-    }
-
-    .daily-total-summary {
-        padding: 16px 12px;
-    }
-
-    .daily-total-items,
-    .detail-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .summary-box {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        text-align: left;
-    }
-
-    .summary-box span {
-        margin-bottom: 0;
-    }
-
-    .transaction-item {
-        align-items: flex-start;
-        padding: 12px;
-    }
-
-    .transaction-content {
-        font-size: 14px;
-    }
-
-    .transaction-amount {
-        font-size: 13px;
-    }
-
-    .login-card {
-        padding: 20px 15px;
-    }
-
-    .user-info {
-        flex-wrap: wrap;
-    }
-
-    .expense-statistics,
-    .monthly-budget,
-    .fixed-management,
-    .monthly-detail-area {
-        padding: 18px 15px;
-    }
-
-    .statistics-title,
-    .budget-title,
-    .fixed-title,
-    .monthly-detail-title {
-        font-size: 20px;
-    }
-
-    .statistics-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .statistics-card strong {
-        font-size: 19px;
-    }
-
-    .budget-info {
-        grid-template-columns: 1fr;
-    }
-
-    .budget-input-area {
-        flex-wrap: wrap;
-    }
-
-    .budget-save-button {
-        white-space: nowrap;
-    }
-
-    .edit-modal-content {
-        padding: 19px;
-    }
-
-    .fixed-form {
-        grid-template-columns: 1fr;
-        padding: 13px;
-    }
-
-    .fixed-form-full,
-    .fixed-submit-button,
-    .fixed-cancel-button {
-        grid-column: 1;
-    }
-
-    .fixed-item {
-        align-items: flex-start;
-    }
-
-    .fixed-item-buttons {
-        flex-direction: column;
     }
 }
